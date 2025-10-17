@@ -43,6 +43,7 @@
                 echo "<td>X</td>";
             } else {
                 // No, celda vacía
+
                 echo "<td></td>";
             } 
             
