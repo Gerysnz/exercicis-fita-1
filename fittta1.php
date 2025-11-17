@@ -30,26 +30,46 @@ $columnas = 5;
 echo "<table>\n";
 
 for ($i = 0; $i < $filas; $i++) {
+
     echo "<tr>";
+
+    // Fila 3 completamente vacía
+    if ($i === 3) {
+        for ($j = 1; $j <= $columnas; $j++) {
+            echo "<td></td>";
+        }
+        echo "</tr>\n";
+        continue;
+    }
+
+    // Índice lógico (salta la fila vacía)
+    $idx = ($i > 3) ? $i - 1 : $i;
+
     for ($j = 1; $j <= $columnas; $j++) {
 
-        if ($i === 3 || $j === 4) {
+        // Columna 4 siempre vacía
+        if ($j === 4) {
             echo "<td></td>";
             continue;
         }
+
         $numeros = [];
+
         switch ($j) {
             case 1:
-                $numeros = [$i];
+                $numeros = [$idx];
                 break;
+
             case 2:
-                $numeros = [$i, $i + 1];
+                $numeros = [$idx, $idx + 1];
                 break;
+
             case 3:
-                $numeros = [$i + 1, $i + 2, $i + 3];
+                $numeros = [$idx + 1, $idx + 2, $idx + 3];
                 break;
+
             case 5:
-                $numeros = [$i, $i + 1, $i + 2, $i + 3, $i + 4];
+                $numeros = [$idx, $idx + 1, $idx + 2, $idx + 3, $idx + 4];
                 break;
         }
 
@@ -63,6 +83,7 @@ for ($i = 0; $i < $filas; $i++) {
         }
         echo "</td>";
     }
+
     echo "</tr>\n";
 }
 
